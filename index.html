@@ -463,6 +463,34 @@ body[data-view="foglalas"] .actionbar,body.sheet-open .actionbar{display:none}
 .ln-sec ul{margin-top:14px;border-top:1px solid var(--ink)}
 .ln-end{margin-top:20px;color:var(--mute);max-width:52ch}
 .ln-quote-band{display:grid;justify-items:center;text-align:center}
+/* Christmas band, greeting pop-up and snow (1 Dec – 6 Jan, SITE.xmas) */
+.xmas{position:relative;background:var(--burgundy-deep);color:#F6F3EE;text-align:center;padding:clamp(56px,8vw,104px) 0;overflow:hidden;isolation:isolate}
+.xmas[hidden]{display:none}
+.xmas::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 50% 0%,rgba(201,162,75,.20),rgba(201,162,75,0) 70%),radial-gradient(40% 60% at 100% 100%,rgba(125,3,2,.9),rgba(125,3,2,0))}
+.xmas::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,.45);pointer-events:none}
+.xmas-orn{display:block;margin:0 auto 18px;width:clamp(150px,22vw,230px);height:auto;color:#C9A24B}
+.xmas-kicker{margin:0 0 14px;font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#C9A24B}
+.xmas-title{font-family:var(--font-display);font-weight:300;font-size:clamp(2.6rem,1.6rem + 4.6vw,5.6rem);line-height:1.04;letter-spacing:-.015em;color:#fff;margin:0}
+.xmas-title em{font-style:italic;color:#E3C47A}
+.xmas-title:focus{outline:none}
+.xmas-text{max-width:46ch;margin:20px auto 0;font-size:var(--fs-lg);color:rgba(246,243,238,.88)}
+.xmas-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.xmas .btn-primary{background:#C9A24B;border-color:#C9A24B;color:#2A0A0B}
+.xmas .btn-primary:hover{background:#E3C47A;border-color:#E3C47A}
+.xmas .btn-line{color:#F6F3EE;border-color:rgba(246,243,238,.5)}
+.xmas .btn-line:hover{background:rgba(246,243,238,.1);border-color:#F6F3EE;color:#fff}
+.xpop{width:min(720px,100vw - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;background:none;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.xpop[open]{animation:lb-in .35s cubic-bezier(.2,.7,.2,1)}
+.xpop::backdrop{background:rgba(20,8,9,.72)}
+.xpop .xmas{padding:clamp(48px,6vw,72px) clamp(20px,5vw,56px)}
+.xpop .xmas-title{font-size:clamp(2.3rem,1.4rem + 4vw,4.4rem)}
+.xpop-x{position:absolute;top:22px;right:22px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(201,162,75,.6);border-radius:50%;background:none;color:#F6F3EE;font-size:26px;line-height:1;cursor:pointer}
+.xpop-x:hover,.xpop-x:focus-visible{background:rgba(201,162,75,.25)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#snow[hidden]{display:none}
+/* Arrival note on the accommodation page */
+.stay-note{max-width:760px;margin-top:clamp(28px,4vw,40px);padding:clamp(20px,3.5vw,28px) clamp(20px,4vw,32px);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--burgundy)}
+.stay-note-text{margin-top:12px;font-family:var(--font-display);font-weight:340;font-size:clamp(1.15rem,1.02rem + .5vw,1.4rem);line-height:1.45;color:var(--ink)}
 /* Survey pop-up */
 .survey{width:min(560px,100vw - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(20,21,23,.35);overflow:auto}
 .survey[open]{animation:lb-in .35s cubic-bezier(.2,.7,.2,1)}
@@ -849,6 +877,19 @@ textarea.input{min-height:110px;resize:vertical}
     </div>
   </section>
 
+  <section class="xmas" id="karacsony" aria-labelledby="xmasTitle" hidden>
+    <div class="wrap">
+      <svg class="xmas-orn" viewBox="0 0 240 70" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 56h86M144 56h86"/><path d="M120 6v6M117 9h6"/><path d="M120 14l-14 18h8l-12 14h36l-12-14h8z"/><path d="M120 46v10"/><circle cx="104" cy="56" r="1.6" fill="currentColor"/><circle cx="136" cy="56" r="1.6" fill="currentColor"/><path d="M60 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6zM180 24l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></svg>
+      <p class="xmas-kicker" data-i18n="xmas.kicker">Aurora Étterem &amp; Panzió</p>
+      <h2 class="xmas-title" id="xmasTitle" data-i18n-em="xmas.title">Boldog <em>Karácsonyt!</em></h2>
+      <p class="xmas-text" data-i18n="xmas.text">Békés, meghitt ünnepeket kíván az Aurora családja. Köszönjük, hogy idén is velünk volt.</p>
+      <div class="xmas-btns">
+        <a class="btn btn-primary" href="#foglalas" data-cta="table" data-i18n="cta.table">Asztalfoglalás</a>
+        <a class="btn btn-line" href="#heti-menu" data-i18n="cta.weekly">Heti menü megtekintése</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section intro" aria-label="Rólunk" data-i18n-aria="about.eyebrow">
     <div class="wrap intro-in">
       <p class="eyebrow rv" data-i18n="about.eyebrow">Rólunk</p>
@@ -1128,6 +1169,10 @@ textarea.input{min-height:110px;resize:vertical}
     <div class="btn-row" style="margin-top:26px">
       <a class="btn btn-primary" href="#szallasfoglalas" data-cta="stay" data-i18n="cta.stay">Szállásfoglalás</a>
     </div>
+    <aside class="stay-note" aria-labelledby="stayNoteTitle">
+      <p class="eyebrow" id="stayNoteTitle" data-i18n="stay.noteEyebrow">Érkezés</p>
+      <p class="stay-note-text" data-i18n="stay.noteText">Kedves Vendégeink! A szobákat az érkezés napján 15:00 órától tudjuk átadni. Ha korábban érkeznek, addig is szeretettel várjuk Önöket éttermünkben.</p>
+    </aside>
   </section>
   <section class="wrap" aria-label="Fotók" data-i18n-aria="photos.label">
     <div class="trio">
@@ -1763,6 +1808,21 @@ textarea.input{min-height:110px;resize:vertical}
   </div>
 </dialog>
 
+<dialog class="xpop" id="xpop" aria-labelledby="xpopTitle">
+  <div class="xmas">
+    <button type="button" class="xpop-x" data-xpop-close aria-label="Bezárás" data-i18n-aria="lb.close">&times;</button>
+    <svg class="xmas-orn" viewBox="0 0 240 70" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 56h86M144 56h86"/><path d="M120 6v6M117 9h6"/><path d="M120 14l-14 18h8l-12 14h36l-12-14h8z"/><path d="M120 46v10"/><circle cx="104" cy="56" r="1.6" fill="currentColor"/><circle cx="136" cy="56" r="1.6" fill="currentColor"/><path d="M60 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6zM180 24l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></svg>
+    <p class="xmas-kicker" data-i18n="xmas.kicker">Aurora Étterem &amp; Panzió</p>
+    <h2 class="xmas-title" id="xpopTitle" tabindex="-1" autofocus data-i18n-em="xmas.title">Boldog <em>Karácsonyt!</em></h2>
+    <p class="xmas-text" data-i18n="xmas.text">Békés, meghitt ünnepeket kíván az Aurora családja. Köszönjük, hogy idén is velünk volt.</p>
+    <div class="xmas-btns">
+      <a class="btn btn-primary" href="#foglalas" data-cta="table" data-i18n="cta.table" data-xpop-close>Asztalfoglalás</a>
+      <a class="btn btn-line" href="#heti-menu" data-i18n="cta.weekly" data-xpop-close>Heti menü megtekintése</a>
+    </div>
+  </div>
+</dialog>
+<canvas id="snow" aria-hidden="true" hidden></canvas>
+
 <dialog class="lightbox" id="lightbox" aria-label="Kép">
   <img id="lbImg" alt="">
   <div class="lb-bar">
@@ -1915,25 +1975,24 @@ const SITE = {
   //   After validUntil the featured spot on the home page switches to the weekend offer below.
   // Each row of days is one day starting Monday. Course types: soup, main, mainA, mainB, dessert.
   weeklyMenu: {
-    weekStart: "2026-11-30",
-    validFrom: "2026-11-30 00:00",
-    validUntil: "2026-12-04 23:59",
+    weekStart: "2026-12-07",
+    validFrom: "2026-12-07 00:00",
+    validUntil: "2026-12-11 23:59",
     price: 2490,                    // menu price in Ft
     served: { hu: "Hétköznap 11:00–15:00", de: "Werktags 11:00–15:00", cs: "Ve všední dny 11:00–15:00", en: "Weekdays 11:00–15:00" },   // optional, e.g. "Hétköznap 11:30–15:00"; hidden when empty
     pdfUrl: "",
     // optional per day: note: { hu:"…", de:"…", cs:"…", en:"…" } — small line under the day name (e.g. a name-day special)
     days: [
-      { note: {"hu": "András-napi speciálmenü", "de": "Spezialmenü zum Andreastag", "cs": "Speciální menu ke svátku sv. Ondřeje", "en": "St Andrew's Day special"},
-        courses: [ { type: "soup", text: {"hu": "Húsleves metélttel", "de": "Fleischsuppe mit Fadennudeln", "cs": "Masový vývar s nudlemi", "en": "Clear meat soup with noodles"} },
-                  { type: "main", text: {"hu": "Resztelt máj hagymás törtburgonyával", "de": "Geröstete Leber mit Stampfkartoffeln mit Zwiebeln", "cs": "Restovaná játra se šťouchanými bramborami s cibulkou", "en": "Sautéed liver with onion crushed potatoes"} } ] },
+      { courses: [ { type: "soup", text: {"hu": "Tyúkhúsleves gazdagon", "de": "Reichhaltige Hühnersuppe", "cs": "Bohatý slepičí vývar", "en": "Rich chicken soup"} },
+                  { type: "main", text: {"hu": "Óvári sertéskaraj párolt rizzsel", "de": "Schweinskarree nach Óvári-Art mit gedünstetem Reis", "cs": "Vepřová kotleta po óvárijsku s dušenou rýží", "en": "Pork loin Óvári style with steamed rice"} } ] },
       { courses: [ { type: "soup", text: {"hu": "Zöldségleves", "de": "Gemüsesuppe", "cs": "Zeleninová polévka", "en": "Vegetable soup"} },
-                  { type: "main", text: {"hu": "Rántott sertéskaraj rizibizivel", "de": "Paniertes Schweinskarree mit Risi-Bisi (Erbsenreis)", "cs": "Smažená vepřová kotleta s rýží s hráškem", "en": "Breaded pork loin with rice and green peas"} } ] },
-      { courses: [ { type: "soup", text: {"hu": "Húsleves májgombóccal", "de": "Fleischsuppe mit Leberknödel", "cs": "Masový vývar s játrovými knedlíčky", "en": "Clear meat soup with liver dumplings"} },
-                  { type: "main", text: {"hu": "Mézes-mustáros csirkemell sült burgonyával, salátával", "de": "Honig-Senf-Hühnerbrust mit Bratkartoffeln und Salat", "cs": "Kuřecí prsa na medu a hořčici s pečenými brambory a salátem", "en": "Honey-mustard chicken breast with roast potatoes and salad"} } ] },
-      { courses: [ { type: "soup", text: {"hu": "Zöldségkrémleves", "de": "Gemüsecremesuppe", "cs": "Zeleninová krémová polévka", "en": "Cream of vegetable soup"} },
-                  { type: "main", text: {"hu": "Bolognai spagetti", "de": "Spaghetti Bolognese", "cs": "Špagety po boloňsku", "en": "Spaghetti Bolognese"} } ] },
+                  { type: "main", text: {"hu": "Lecsós csirkemell tarhonyával", "de": "Hühnerbrust mit Letscho und Eiergraupen", "cs": "Kuřecí prsa s lečem a tarhoňou", "en": "Chicken breast with pepper-tomato lecsó and egg barley"} } ] },
       { courses: [ { type: "soup", text: {"hu": "Paradicsomleves", "de": "Tomatensuppe", "cs": "Rajská polévka", "en": "Tomato soup"} },
-                  { type: "main", text: {"hu": "Rántott hal petrezselymes burgonyával", "de": "Gebackener Fisch mit Petersilienkartoffeln", "cs": "Smažená ryba s petrželovými brambory", "en": "Breaded fried fish with parsley potatoes"} } ] }
+                  { type: "main", text: {"hu": "Vagdalt petrezselymes burgonyával", "de": "Faschierter Braten mit Petersilienkartoffeln", "cs": "Sekaná s petrželovými brambory", "en": "Meatloaf with parsley potatoes"} } ] },
+      { courses: [ { type: "soup", text: {"hu": "Húsleves metélttel", "de": "Fleischsuppe mit Fadennudeln", "cs": "Masový vývar s nudlemi", "en": "Clear meat soup with noodles"} },
+                  { type: "main", text: {"hu": "Bakonyi sertéskaraj galuskával", "de": "Schweinskarree nach Bakonyer Art mit Nockerln", "cs": "Vepřová kotleta po bakoňsku s noky", "en": "Pork loin Bakony style with galuska dumplings"} } ] },
+      { courses: [ { type: "soup", text: {"hu": "Májgaluskaleves", "de": "Lebernockerlsuppe", "cs": "Polévka s játrovými knedlíčky", "en": "Liver dumpling soup"} },
+                  { type: "main", text: {"hu": "Gyros tál salátával, sült burgonyával", "de": "Gyros-Teller mit Salat und Bratkartoffeln", "cs": "Gyros se salátem a pečenými brambory", "en": "Gyros plate with salad and roast potatoes"} } ] }
     ]
   },
 
@@ -2261,6 +2320,10 @@ const SITE = {
   // UNIVERSITY SURVEY POP-UP — opens once on a visitor's first visit; closing it (X, "Most nem", Esc) or choosing a language hides it for good on that browser.
   // enabled: false switches it off. until: last day it shows ("2026-12-15"), empty = no end date.
   // id: change it (e.g. "bukfurdo-2") to show the pop-up again to everyone. A language with on: false is not shown (e.g. while its form is unpublished).
+  // CHRISTMAS — greeting band on the home page, a greeting pop-up (once per browser session) and light snowfall.
+  // Shown automatically only between 1 December and 6 January (Budapest time). popup / snow: false = switch that part off.
+  xmas: { enabled: true, popup: true, snow: true, delayMs: 700 },
+
   survey: {
     enabled: true,
     id: "bukfurdo-2026",
@@ -2396,7 +2459,7 @@ const SITE = {
     en: ["Natural wood furniture", "Shower room, hairdryer", "Minibar", "LED satellite TV", "Vacuum therapeutic mattress, anti-allergy bedding", "Free Wi-Fi and parking", "Brunch or half board on request", "10% off in the restaurant for our guests"]
   },
   stayInfo: {
-    checkIn: "", checkOut: "",
+    checkIn: { hu: "15:00-tól", de: "ab 15:00 Uhr", cs: "od 15:00", en: "from 15:00" }, checkOut: "",
     parking: { hu: "Ingyenes, az étterem és a panzió közötti területen.", de: "Kostenlos, auf dem Gelände zwischen Restaurant und Pension.", cs: "Zdarma, v prostoru mezi restaurací a penzionem.", en: "Free, in the area between the restaurant and the guesthouse." },
     payment: { hu: "", de: "", cs: "", en: "" }
   },
@@ -2614,6 +2677,7 @@ const I18N = {
   "gal.eyebrow": "Galéria", "gal.title": "Képek a házból", "gal.lead": "Az étterem, a terasz, az ételek és a szállás.",
   "gal.all": "Mind", "gal.restaurant": "Étterem", "gal.terrace": "Terasz", "gal.food": "Ételek", "gal.rooms": "Szállás", "gal.filter": "Képek szűrése",
    "sv.eyebrow": "Egyetemi kérdőív", "sv.title": "Mit gondol Bükfürdőről?", "sv.info": "Rövid, névtelen kérdőív · 8–10 perc · 18 év felett",
+  "xmas.kicker": "Aurora Étterem & Panzió", "xmas.title": "Boldog *Karácsonyt!*", "xmas.text": "Békés, meghitt ünnepeket kíván az Aurora családja. Köszönjük, hogy idén is velünk volt.", "stay.noteEyebrow": "Érkezés", "stay.noteText": "Kedves Vendégeink! A szobákat az érkezés napján 15:00 órától tudjuk átadni. Ha korábban érkeznek, addig is szeretettel várjuk Önöket éttermünkben.",
   "sv.choose": "Kérdőív nyelvei", "sv.later": "Most nem", "sv.footer": "Egyetemi kérdőív Bükfürdőről",
   "sv.note": "„Bükfürdő mint desztináció a fürdőn túl” – hallgatói kutatás, Budapesti Corvinus Egyetem. A válaszokat kizárólag összesítve, tudományos célra használjuk fel.",
   "lb.close": "Bezárás", "lb.prev": "Előző kép", "lb.next": "Következő kép",
@@ -2739,6 +2803,7 @@ const I18N = {
   "gal.eyebrow": "Galerie", "gal.title": "Einblicke", "gal.lead": "Restaurant, Terrasse, Speisen und Unterkunft.",
   "gal.all": "Alle", "gal.restaurant": "Restaurant", "gal.terrace": "Terrasse", "gal.food": "Speisen", "gal.rooms": "Unterkunft", "gal.filter": "Bilder filtern",
    "sv.eyebrow": "Universitäts-Umfrage", "sv.title": "Wie finden Sie Bükfürdő?", "sv.info": "Kurze, anonyme Umfrage · 8–10 Min. · ab 18 Jahren",
+  "xmas.kicker": "Aurora Restaurant & Pension", "xmas.title": "Frohe *Weihnachten!*", "xmas.text": "Besinnliche, friedliche Feiertage wünscht Ihnen die Familie Aurora. Danke, dass Sie auch dieses Jahr bei uns waren.", "stay.noteEyebrow": "Anreise", "stay.noteText": "Liebe Gäste, Ihr Zimmer steht Ihnen am Anreisetag ab 15:00 Uhr zur Verfügung. Wenn Sie früher ankommen, heißen wir Sie in der Zwischenzeit herzlich in unserem Restaurant willkommen.",
   "sv.choose": "Sprachen der Umfrage", "sv.later": "Jetzt nicht", "sv.footer": "Universitäts-Umfrage zu Bükfürdő",
   "sv.note": "„Bükfürdő als Destination über das Bad hinaus“ – studentisches Forschungsprojekt, Corvinus-Universität Budapest. Die Antworten werden ausschließlich zusammengefasst und zu wissenschaftlichen Zwecken ausgewertet.",
   "lb.close": "Schließen", "lb.prev": "Vorheriges Bild", "lb.next": "Nächstes Bild",
@@ -2864,6 +2929,7 @@ const I18N = {
   "gal.eyebrow": "Galerie", "gal.title": "Fotogalerie", "gal.lead": "Restaurace, terasa, jídla a ubytování.",
   "gal.all": "Vše", "gal.restaurant": "Restaurace", "gal.terrace": "Terasa", "gal.food": "Jídla", "gal.rooms": "Ubytování", "gal.filter": "Filtrovat fotografie",
    "sv.eyebrow": "Univerzitní dotazník", "sv.title": "Jak se vám líbí Bükfürdő?", "sv.info": "Krátký anonymní dotazník · 8–10 min · od 18 let",
+  "xmas.kicker": "Aurora Restaurace & Penzion", "xmas.title": "Veselé *Vánoce!*", "xmas.text": "Klidné a pohodové svátky vám přeje rodina Aurora. Děkujeme, že jste byli i letos s námi.", "stay.noteEyebrow": "Příjezd", "stay.noteText": "Milí hosté, pokoje vám rádi předáme v den příjezdu od 15:00. Pokud přijedete dříve, mezitím vás srdečně vítáme v naší restauraci.",
   "sv.choose": "Jazyky dotazníku", "sv.later": "Teď ne", "sv.footer": "Univerzitní dotazník o Bükfürdő",
   "sv.note": "„Bükfürdő jako destinace nejen kvůli lázním“ – studentský výzkum, Corvinusova univerzita v Budapešti. Odpovědi zpracováváme pouze souhrnně a k vědeckým účelům.",
   "lb.close": "Zavřít", "lb.prev": "Předchozí", "lb.next": "Další",
@@ -2989,6 +3055,7 @@ const I18N = {
   "gal.eyebrow": "Gallery", "gal.title": "Gallery", "gal.lead": "The restaurant, the terrace, the food and the rooms.",
   "gal.all": "All", "gal.restaurant": "Restaurant", "gal.terrace": "Terrace", "gal.food": "Food", "gal.rooms": "Rooms", "gal.filter": "Filter photos",
    "sv.eyebrow": "University survey", "sv.title": "What do you think of Bükfürdő?", "sv.info": "Short anonymous survey · 8–10 min · 18+",
+  "xmas.kicker": "Aurora Restaurant & Apartments", "xmas.title": "Merry *Christmas!*", "xmas.text": "Warm wishes for a peaceful holiday from the Aurora family. Thank you for being with us this year.", "stay.noteEyebrow": "Arrival", "stay.noteText": "Dear guests, your room will be ready for you from 15:00 on the day of arrival. If you arrive earlier, you are warmly welcome to wait in our restaurant in the meantime.",
   "sv.choose": "Survey languages", "sv.later": "Not now", "sv.footer": "University survey about Bükfürdő",
   "sv.note": "“Bükfürdő as a destination beyond the spa” – student research, Corvinus University of Budapest. Responses are used only in aggregate, for research purposes.",
   "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next",
@@ -3444,7 +3511,7 @@ function renderRooms() {
   render("amenities", Array.isArray(am) && am.length ? am.map((a) => `<li>${esc(a)}</li>`).join("") : `<li>${ph("ph.amenities")}</li>`);
   const si = SITE.stayInfo;
   const row = (k, v) => (!v && SITE.live) ? "" : `<div><dt>${esc(t(k))}</dt><dd>${v ? esc(v) : ph("ph.value")}</dd></div>`;
-  render("stayInfo", row("stay.checkIn", si.checkIn) + row("stay.checkOut", si.checkOut) + row("stay.parking", L(si.parking)) + row("stay.payment", L(si.payment)));
+  render("stayInfo", row("stay.checkIn", L(si.checkIn)) + row("stay.checkOut", L(si.checkOut)) + row("stay.parking", L(si.parking)) + row("stay.payment", L(si.payment)));
   const ext = (SITE.booking.stay.external || []).filter((x) => x.url);
   const extHTML = ext.map((x) => `<a class="btn btn-line" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x.label))}</a>`).join("");
   render("stayExternal", extHTML);
@@ -4221,7 +4288,51 @@ function renderSurvey() {
   render("surveyLinks", forms.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener" lang="${esc(f.lang)}" data-survey-go${f.lang === lang ? ' class="is-current"' : ""}><b>${esc(f.name)}</b><span>${esc(f.cta)}</span></a>`).join(""));
   const fb = $("#footSurvey"); if (fb) fb.hidden = !surveyLive();
 }
-function initSurvey() {
+/* ---------- Christmas: band, greeting pop-up, snow (1 Dec – 6 Jan, Budapest time; SITE.xmas) ---------- */
+function xmasLive() {
+  const X = SITE.xmas || {};
+  if (!X.enabled) return false;
+  const md = bpNow().slice(5, 10);
+  return md >= "12-01" || md <= "01-06";
+}
+function startSnow() {
+  const c = $("#snow");
+  if (!c || !c.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  c.hidden = false;
+  const x = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+  let W = 0, H = 0, raf = 0, tick = 0;
+  const size = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 2; };
+  const flake = (top) => ({ x: Math.random() * W, y: top ? -10 : Math.random() * H, r: Math.random() * 2.2 + .8, v: Math.random() * .7 + .4, s: Math.random() * 6.283, a: Math.random() * .5 + .4 });
+  size();
+  for (let i = 0, n = W < 700 ? 35 : 70; i < n; i++) flakes.push(flake(false));
+  addEventListener("resize", size);
+  const draw = () => {
+    x.clearRect(0, 0, W, H); tick += .012;
+    flakes.forEach((p, i) => {
+      p.y += p.v; p.x += Math.sin(tick + p.s) * .35;
+      if (p.y > H + 10) { flakes[i] = flake(true); return; }
+      x.beginPath(); x.fillStyle = `rgba(255,255,255,${p.a})`; x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    });
+    raf = requestAnimationFrame(draw);
+  };
+  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(draw); });
+  raf = requestAnimationFrame(draw);
+}
+/* true when the greeting pop-up opens on this visit: the survey pop-up then waits, so two pop-ups never stack */
+function initXmas() {
+  const live = xmasLive(), X = SITE.xmas || {};
+  const band = $("#karacsony"); if (band) band.hidden = !live;
+  if (!live) return false;
+  if (X.snow !== false) startSnow();
+  const dlg = $("#xpop"), key = "aurora-xpop";
+  if (X.popup === false || !dlg || typeof dlg.showModal !== "function") return false;
+  try { if (sessionStorage.getItem(key)) return false; } catch (e) { /* storage blocked: show it */ }
+  dlg.addEventListener("close", () => { try { sessionStorage.setItem(key, "1"); } catch (e) { /* ignore */ } });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-xpop-close]")) setTimeout(() => dlg.close(), 0); });
+  setTimeout(() => { if (!dlg.open && !document.querySelector("dialog[open]")) dlg.showModal(); }, Number(X.delayMs) || 700);
+  return true;
+}
+function initSurvey(skipAuto) {
   const dlg = $("#survey");
   if (!dlg || typeof dlg.showModal !== "function" || !surveyLive()) return;
   const S = SITE.survey, key = "aurora-survey";
@@ -4233,7 +4344,7 @@ function initSurvey() {
     else if (e.target.closest("[data-survey-go]")) { remember(); setTimeout(() => dlg.close(), 0); }
   });
   const fb = $("#footSurvey"); if (fb) fb.addEventListener("click", open);
-  if (store.get(key) !== (S.id || "1")) setTimeout(open, Number(S.delayMs) || 1500);
+  if (!skipAuto && store.get(key) !== (S.id || "1")) setTimeout(open, Number(S.delayMs) || 1500);
 }
 
 /* ---------- Language ---------- */
@@ -4266,7 +4377,7 @@ setupDates();
 setLang(store.get("aurora-lang") || "hu", false);
 tableStep(1);
 route();
-initSurvey();
+initSurvey(initXmas());
 })();
 </script>
 
